@@ -1,0 +1,33 @@
+# Python / ambiente local
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+venv310/
+.env
+.env.*
+!.env.example
+
+# AWS Chalice: artefatos de build e estado local de implantação
+.chalice/deployed/
+.chalice/deployments/
+.chalice/venv/
+.chalice/*.zip
+.chalice/*.log
+
+# AWS / segredos locais
+.aws/
+*.pem
+*.key
+credentials
+
+# Editores e OS
+.idea/
+.vscode/
+.DS_Store
+
+# Dados de testes: permitir apenas amostras explicitamente sintéticas
+# Revise manualmente qualquer arquivo de tests/samples antes de publicar.

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-24T03:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="docflow-main" name="Arquitetura DocFlow AI">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="DocFlow AI  |  Arquitetura Serverless Orientada a Eventos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#0f172a;strokeWidth=2;fontColor=#ffffff;fontSize=26;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="35" width="1490" height="60"/>
+        </mxCell>
+        <mxCell id="subtitle" value="UNIFOR · AWS us-east-2 · Estado documentado em 24/11/2026" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#f1f5f9;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="100" width="1490" height="38"/>
+        </mxCell>
+        <mxCell id="live_lane" value="IMPLEMENTADO E TESTADO EM NUVEM — fluxo de OCR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#86efac;strokeWidth=2;fontColor=#166534;fontSize=18;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="165" width="1490" height="48"/>
+        </mxCell>
+        <mxCell id="uploader" value="Usuário / CLI&#10;Upload de PDF sintético" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="280" width="190" height="90"/>
+        </mxCell>
+        <mxCell id="s3input" value="Amazon S3&#10;unifor-docflow-ai-413981137119&#10;uploads/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#f59e0b;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="315" y="270" width="260" height="110"/>
+        </mxCell>
+        <mxCell id="event" value="S3 Event Notification&#10;ObjectCreated:*&#10;Filtro: uploads/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#f59e0b;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="620" y="270" width="235" height="110"/>
+        </mxCell>
+        <mxCell id="lambda" value="AWS Lambda (Chalice)&#10;docflow-ai-dev-process_document" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="900" y="270" width="260" height="110"/>
+        </mxCell>
+        <mxCell id="textract" value="Amazon Textract&#10;DetectDocumentText&#10;LINE + confidence + page" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1220" y="265" width="275" height="120"/>
+        </mxCell>
+        <mxCell id="result" value="Amazon S3&#10;results/solicitacao_001.json&#10;10 linhas OCR validadas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#f59e0b;strokeWidth=2;fontColor=#0f172a;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="940" y="465" width="290" height="118"/>
+        </mxCell>
+        <mxCell id="apigw" value="Amazon API Gateway&#10;/health (rota criada)&#10;Consulta de JSON pendente" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#94a3b8;strokeWidth=2;fontColor=#0f172a;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="620" y="465" width="270" height="118"/>
+        </mxCell>
+        <mxCell id="restlambda" value="AWS Lambda (Chalice)&#10;docflow-ai-dev&#10;REST" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#94a3b8;strokeWidth=2;fontColor=#0f172a;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="315" y="465" width="255" height="118"/>
+        </mxCell>
+        <mxCell id="e1" value="upload" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uploader" target="s3input">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="e2" value="evento" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s3input" target="event">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="e3" value="invoca" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="event" target="lambda">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="e4" value="OCR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="lambda" target="textract">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="e5" value="texto / confiança" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="textract" target="result">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1357" y="420"/>
+              <mxPoint x="1085" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="API REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#64748b;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="restlambda" target="apigw">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="note" value="A existência do JSON em results/ confirma o processamento automático. A primeira leitura de logs exibiu somente INIT_START." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#67e8f9;strokeWidth=2;fontColor=#0f172a;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="620" width="1420" height="48"/>
+        </mxCell>
+        <mxCell id="planned_lane" value="PLANEJADO / NÃO VALIDADO — interpretação semântica e consulta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#fbbf24;strokeWidth=2;fontColor=#92400e;fontSize=18;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="705" width="1490" height="48"/>
+        </mxCell>
+        <mxCell id="bedrock" value="Amazon Bedrock&#10;Nova Lite&#10;Conta: NOT_AUTHORIZED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;strokeWidth=2;fontColor=#0f172a;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=1;dashed=1;dashPattern=8 5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="795" width="325" height="110"/>
+        </mxCell>
+        <mxCell id="valid" value="Python · validação&#10;Campos / cálculo de totais&#10;Tratamento de erros" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;strokeWidth=2;fontColor=#0f172a;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;dashed=1;dashPattern=8 5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="485" y="795" width="310" height="110"/>
+        </mxCell>
+        <mxCell id="futureout" value="JSON enriquecido no S3&#10;resultado estruturado&#10;+ evidências" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;strokeWidth=2;fontColor=#0f172a;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;dashed=1;dashPattern=8 5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="865" y="795" width="295" height="110"/>
+        </mxCell>
+        <mxCell id="get" value="API GET de resultados&#10;Chalice / API Gateway&#10;Ainda não implementada" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;strokeWidth=2;fontColor=#0f172a;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;dashed=1;dashPattern=8 5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1235" y="795" width="265" height="110"/>
+        </mxCell>
+        <mxCell id="e7" value="extração" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=9 6;" edge="1" parent="1" source="bedrock" target="valid">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="e8" value="persistir" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=9 6;" edge="1" parent="1" source="valid" target="futureout">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="e9" value="consultar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d97706;strokeWidth=2.6;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=9 6;" edge="1" parent="1" source="futureout" target="get">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="legend" value="Legenda: LINHA CONTÍNUA / VERDE = funcionalidade implantada; LINHA TRACEJADA / ÂMBAR = proposta ainda não validada. Alternativa em avaliação: Amazon Comprehend." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=2;fontColor=#0f172a;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=10;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="945" width="1490" height="52"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

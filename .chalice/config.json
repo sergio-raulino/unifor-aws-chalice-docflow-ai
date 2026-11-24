@@ -1,0 +1,13 @@
+{
+  "version": "2.0",
+  "app_name": "docflow-ai",
+  "stages": {
+    "dev": {
+      "manage_iam_role": false,
+      "iam_role_arn": "arn:aws:iam::413981137119:role/unifor-docflow-lambda-execution",
+      "environment_variables": {
+        "DOCFLOW_BUCKET": "unifor-docflow-ai-413981137119"
+      }
+    }
+  }
+}
