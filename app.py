@@ -4,6 +4,7 @@ import boto3
 
 from chalice import Chalice
 from chalicelib.textract_service import extract_text
+from chalicelib.comprehend_service import analyze_text
 
 app = Chalice(app_name="docflow-ai")
 
@@ -32,6 +33,13 @@ def process_document(event):
         return
 
     result = extract_text(event.bucket, key)
+
+    result["comprehend"] = analyze_text(result["text"])
+    result["processing_status"] = "completed"
+    result["ai_services"] = [
+        "Amazon Textract",
+        "Amazon Comprehend"
+    ]
 
     filename = os.path.basename(key).rsplit(".", 1)[0]
     result_key = f"results/{filename}.json"
