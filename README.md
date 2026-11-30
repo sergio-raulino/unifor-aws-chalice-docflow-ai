@@ -4,7 +4,7 @@
 
 Aplicação *serverless*, orientada a eventos, para receber documentos administrativos no Amazon S3, extrair texto via Amazon Textract e armazenar resultados JSON auditáveis. O projeto utiliza **AWS Chalice** para implantar funções AWS Lambda e uma API REST.
 
-> **Estado em 24/11/2026:** o fluxo **S3 → Lambda → Textract → JSON no S3 está implantado e validado em nuvem**. A etapa de interpretação por **Amazon Bedrock** está planejada, mas **não foi integrada nem validada**: a conta retorna `NOT_AUTHORIZED` para os três modelos Amazon Nova testados. **Amazon Comprehend** é uma alternativa em avaliação, não uma integração concluída.
+> **Estado em 30/11/2026:** ambiente de desenvolvimento retomado com `source scripts/activate.sh`, autenticação IAM renovada com `aws login`, bucket S3 acessível, redeploy Chalice bem-sucedido e API `/health` respondendo `HTTP 200`. Upload de PDF sintético e leitura do JSON em `results/` também foram repetidos; como o objeto de saída já existia, a leitura isolada não demonstra, por si só, que o evento de 30/11 terminou — conferir `LastModified` e logs. O histórico do pipeline **S3 → Lambda → Textract → JSON** já foi validado em nuvem. **Amazon Bedrock ainda não foi revalidado em 30/11**: em 24/11, três modelos Nova retornaram `NOT_AUTHORIZED` e a inferência falhou com `Error 002`. Há contato/chamado encaminhado ao suporte AWS, sem confirmação de liberação. Amazon Comprehend permanece alternativa em avaliação.
 
 ## 1. Objetivos
 
@@ -17,7 +17,7 @@ Aplicação *serverless*, orientada a eventos, para receber documentos administr
 
 ## 2. Arquitetura
 
-![Status: fluxo S3/Lambda/Textract implementado; Bedrock planejado](docs/arquitetura-docflow-ai.drawio)
+[Abrir diagrama de arquitetura editável (.drawio)](docs/arquitetura-docflow-ai.drawio)
 
 O arquivo `docs/arquitetura-docflow-ai.drawio` é editável no [diagrams.net (draw.io)](https://app.diagrams.net/). Abra com **File → Open From → Device**. O diagrama diferencia os componentes **implementados** dos **planejados** por linha contínua e tracejada.
 
@@ -74,92 +74,135 @@ docflow-ai/
 │   └── results/                   # Evidências de teste sem dados sensíveis
 ├── docs/
 │   └── arquitetura-docflow-ai.drawio
+├── scripts/
+│   └── activate.sh                   # Carrega .env, ativa venv e valida login AWS
+├── .env                              # Configuração local (NÃO versionar)
 ├── .gitignore
 └── README.md
 ```
 
 **Importante:** a pasta `.chalice/deployed/` representa o estado local do deploy e deve ficar fora do versionamento. A pasta `.chalice/config.json` pode ser versionada após revisão para garantir ausência de segredos.
 
-## 5. Pré-requisitos
+## 5. Pré-requisitos e configuração inicial (atualizado em 30/11/2026)
 
-- Python 3.10 e ambiente virtual.
-- AWS CLI v2, Chalice, Boto3 e dependências do projeto.
-- Perfil AWS CLI `unifor-dev` com autorização IAM para os recursos necessários.
-- Bucket S3 e role de execução Lambda já criados na conta AWS.
-- Acesso à região `us-east-2`.
+- Linux com Bash, Python 3.10, AWS CLI v2, Chalice 1.34.0 e Boto3.
+- Ambiente virtual em `~/data-science/academic/unifor/venv310` (caminho utilizado neste laboratório).
+- Perfil AWS CLI `unifor-dev` cadastrado para o IAM `unifor-chalice-dev`.
+- Permissões IAM, bucket S3 `unifor-docflow-ai-413981137119` e role Lambda `unifor-docflow-lambda-execution` preexistentes.
+- Região AWS `us-east-2` (Ohio).
 
-Para validar a autenticação:
+### 5.1. Configuração local `.env`
 
-```bash
-aws sts get-caller-identity --profile unifor-dev
+Crie um arquivo **local** `.env` na raiz do projeto:
+
+```dotenv
+AWS_PROFILE=unifor-dev
+AWS_DEFAULT_REGION=us-east-2
+AWS_REGION=us-east-2
+CHALICE_STAGE=dev
+DOCFLOW_BUCKET=unifor-docflow-ai-413981137119
 ```
 
-Se necessário, renove o login:
+**Não inclua** `AWS_PASSWORD`, chaves de acesso ou tokens no `.env`. O `aws login` utiliza autenticação interativa e credenciais temporárias gerenciadas pela AWS CLI. Garanta que `.env` permaneça no `.gitignore` e restrinja suas permissões:
 
 ```bash
-aws login --profile unifor-dev
-# Caso o login por redirecionamento falhe:
-aws login --profile unifor-dev --remote
+git check-ignore .env
+chmod 600 .env
 ```
 
-A configuração `.chalice/config.json` utiliza a role previamente criada `unifor-docflow-lambda-execution` e a variável `DOCFLOW_BUCKET`. Não há credenciais embutidas no código.
+A configuração versionada `.chalice/config.json` já define o bucket como variável de ambiente **da Lambda** e a role de execução. O `.env` é somente para o terminal local: Chalice não lê esse arquivo automaticamente.
 
-## 6. Implantar e verificar o fluxo existente
+### 5.2. Ativação automatizada do ambiente
 
-Execute no diretório raiz do projeto, com o ambiente Python ativado:
+O repositório inclui `scripts/activate.sh` (commit `089a773`, publicado em 30/11/2026). **Execute com `source`**, não com `bash`, para preservar as variáveis de ambiente e o Python virtual no terminal atual:
 
 ```bash
-export AWS_PROFILE=unifor-dev
-export AWS_DEFAULT_REGION=us-east-2
-export DOCFLOW_BUCKET=unifor-docflow-ai-413981137119
-
-chalice deploy
+cd ~/data-science/academic/unifor/chalice/docflow-ai
+source scripts/activate.sh
 ```
 
-**Deploy registrado em 24/11/2026:**
+O script:
 
-- Lambda de eventos: `docflow-ai-dev-process_document`.
-- Lambda/API: `docflow-ai-dev`.
-- API base: `https://ymb6r7zv8a.execute-api.us-east-2.amazonaws.com/api/`.
+1. Carrega as variáveis definidas no `.env`.
+2. Define `AWS_PROFILE`, `AWS_REGION`, `AWS_DEFAULT_REGION` e `CHALICE_STAGE`.
+3. Remove eventuais credenciais AWS estáticas exportadas no shell, para priorizar o perfil.
+4. Ativa o ambiente virtual `venv310`.
+5. Testa a identidade AWS com `aws sts get-caller-identity`.
+6. Se a sessão não estiver válida, executa `aws login --profile unifor-dev` e, se necessário, tenta `--remote`.
+7. Valida novamente a identidade; se falhar, interrompe a ativação com erro.
 
-Verificação de saúde da API (retorno esperado conforme código: `{"status":"ok"}`):
+**Atenção:** o login pode exigir navegador e MFA. A automação reduz etapas, mas não garante autenticação sem interação, rede ou autorizações corretas.
+
+### 5.3. Verificações rápidas da sessão e do projeto
+
+```bash
+aws sts get-caller-identity
+aws s3api head-bucket --bucket "$DOCFLOW_BUCKET"
+chalice --version
+python -c "import boto3; print('Boto3 OK')"
+cat .chalice/config.json
+```
+
+**Validação real em 30/11/2026:** a AWS CLI retornou a identidade `arn:aws:iam::413981137119:user/unifor-chalice-dev`; o bucket respondeu na região `us-east-2`; Chalice informou `1.34.0`, Python `3.10.12` e o import de Boto3 funcionou. O comando inicialmente digitado como `chalice --versionn` foi corrigido para `chalice --version`.
+
+## 6. Implantar e verificar o pipeline
+
+Com o ambiente já ativado por `source scripts/activate.sh`:
+
+```bash
+chalice deploy --stage "$CHALICE_STAGE"
+```
+
+**Redeploy validado em 30/11/2026:** foram atualizadas as Lambdas `docflow-ai-dev-process_document` (evento S3) e `docflow-ai-dev` (API); a notificação de eventos S3 e a REST API também foram reconfiguradas. URL do estágio de desenvolvimento:
+
+```text
+https://ymb6r7zv8a.execute-api.us-east-2.amazonaws.com/api/
+```
+
+### 6.1. Verificar saúde da API
 
 ```bash
 curl -i https://ymb6r7zv8a.execute-api.us-east-2.amazonaws.com/api/health
 ```
 
-Dispare um novo processamento com o arquivo **sintético** de teste:
+**Resultado de 30/11/2026:** `HTTP/2 200` com `{"status":"ok"}`.
+
+### 6.2. Testar upload e processamento do documento sintético
 
 ```bash
 aws s3 cp tests/samples/solicitacao_001.pdf \
   "s3://$DOCFLOW_BUCKET/uploads/solicitacao_001.pdf"
+
+aws s3api head-object \
+  --bucket "$DOCFLOW_BUCKET" \
+  --key results/solicitacao_001.json \
+  --query '{LastModified:LastModified,Size:ContentLength}'
+
+chalice logs --name process_document --stage "$CHALICE_STAGE"
+
+aws s3 cp \
+  "s3://$DOCFLOW_BUCKET/results/solicitacao_001.json" \
+  - | python -m json.tool
 ```
 
-Consulte os logs da função de evento:
+**Observação:** os eventos S3 são assíncronos; o JSON pode demorar a ser gravado. Caso o objeto já exista, o comando `aws s3 cp ... -` pode devolver um **resultado de teste anterior**. Compare o `LastModified` do objeto com o horário do upload e os logs da Lambda antes de afirmar que houve um novo processamento. A execução inicial em 24/11 já havia comprovado o pipeline de ponta a ponta.
 
-```bash
-chalice logs --name process_document
-```
-
-> A primeira consulta de logs observada exibiu apenas `INIT_START`; a evidência principal de conclusão foi a **existência e o conteúdo do JSON gravado em `results/`**.
-
-Recupere e valide o JSON:
+### 6.3. Validar estrutura do JSON
 
 ```bash
 aws s3 cp \
   "s3://$DOCFLOW_BUCKET/results/solicitacao_001.json" \
-  tests/results/solicitacao_001_lambda.json
+  /tmp/docflow-solicitacao-001.json
 
-python -m json.tool tests/results/solicitacao_001_lambda.json > /dev/null
 python - <<'PY'
 import json
 from pathlib import Path
-p = Path('tests/results/solicitacao_001_lambda.json')
+p = Path('/tmp/docflow-solicitacao-001.json')
 data = json.loads(p.read_text(encoding='utf-8'))
-print('Linhas:', len(data['lines']))
-print('Origem:', data['source'])
-for item in data['lines']:
-    print(f"{item['confidence']:.2f}% | {item['text']}")
+assert data['source'] == 'uploads/solicitacao_001.pdf'
+assert len(data['lines']) == 10
+assert all('confidence' in line and 'text' in line for line in data['lines'])
+print('Estrutura JSON OK | linhas:', len(data['lines']))
 PY
 ```
 
@@ -205,7 +248,7 @@ arn:aws:bedrock:us-east-2:413981137119:inference-profile/us.amazon.nova-lite-v1:
 
 As regiões de modelos base retornadas foram `us-east-1`, `us-west-2` e `us-east-2`.
 
-**Disponibilidade consultada em 24/11/2026:**
+**Última disponibilidade confirmada (24/11/2026; verificar novamente ao retomar):**
 
 | Modelo | Authorization | Entitlement | Agreement | Region |
 |---|---|---|---|---|
@@ -219,7 +262,37 @@ A operação `bedrock-runtime:Converse` falhou nos scripts de teste com:
 ValidationException: Error 002: Access to Bedrock models is not allowed for this account
 ```
 
-O diagnóstico automatizado do suporte AWS não ofereceu solução conclusiva. **O acesso ao Bedrock ainda não está liberado**, e não se deve descrever essa integração como funcional. Recomenda-se verificar a autorização da conta pelo suporte AWS antes de integrar a chamada à Lambda.
+O diagnóstico automatizado do suporte AWS não ofereceu solução conclusiva; o problema foi encaminhado ao suporte. **Em 30/11/2026 não há evidência de liberação**. Não descrever a integração como funcional antes de concluir um teste real de inferência.
+
+### 8.1. Diagnosticar autorização do Bedrock após retomar o projeto
+
+Execute no terminal com o ambiente ativado:
+
+```bash
+for MODEL in amazon.nova-lite-v1:0 amazon.nova-micro-v1:0 amazon.nova-2-lite-v1:0; do
+  echo "=== $MODEL ==="
+  aws bedrock get-foundation-model-availability \
+    --model-id "$MODEL" \
+    --region "$AWS_REGION" \
+    --query '{model:modelId,authorization:authorizationStatus,entitlement:entitlementAvailability,agreement:agreementAvailability.status,region:regionAvailability}'
+done
+```
+
+Interpretação:
+
+- `authorization: NOT_AUTHORIZED`: não executar testes repetitivos de inferência; registrar o retorno e acompanhar o suporte AWS.
+- `authorization: AUTHORIZED`: conferir a permissão de inferência para o usuário local e, depois, **executar teste de inferência real** antes de considerar Bedrock liberado.
+- `AccessDeniedException`: revisar permissão IAM para consultar a disponibilidade; isso não informa a autorização do modelo.
+
+O perfil de inferência usado nos testes de Nova Lite é `us.amazon.nova-lite-v1:0`. Após retornar `AUTHORIZED`, execute o script local abaixo (ele gera cobrança de inferência):
+
+```bash
+python scripts/test_bedrock.py
+```
+
+**Resultado esperado:** o script retorna uma resposta do modelo sem `ValidationException`; só então avançar para `scripts/test_docflow_analysis.py` e integrar `chalicelib/bedrock_service.py` à Lambda. A existência de um perfil `ACTIVE` ou da listagem de modelos não garante autorização de inferência.
+
+Documentação oficial: [AWS — Request access to models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) e [GetFoundationModelAvailability](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModelAvailability.html).
 
 ## 9. Segurança, limites e próximos passos
 
@@ -237,6 +310,9 @@ O diagnóstico automatizado do suporte AWS não ofereceu solução conclusiva. *
 - [x] Publicar Chalice com Lambda acionada pelo evento `ObjectCreated`.
 - [x] Validar gravação automática do JSON em `results/`.
 - [x] Consultar catálogo, perfil e disponibilidade de modelos Bedrock.
+- [x] Automatizar inicialização local com `scripts/activate.sh` e `.env` privado.
+- [x] Validar redeploy Chalice e `HTTP 200` no `/health` em 30/11/2026.
+- [ ] Revalidar autorização Bedrock depois do contato com suporte AWS (última evidência: `NOT_AUTHORIZED` em 24/11).
 - [ ] Resolver a autorização do modelo Bedrock **ou** validar Comprehend como segundo serviço.
 - [ ] Implementar extração de campos e conferência determinística.
 - [ ] Criar endpoint REST de consulta ao resultado processado.
