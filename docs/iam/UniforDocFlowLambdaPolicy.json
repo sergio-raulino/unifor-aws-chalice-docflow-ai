@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadUploadedDocuments",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::unifor-docflow-ai-413981137119/uploads/*"
+    },
+    {
+      "Sid": "WriteProcessingResults",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::unifor-docflow-ai-413981137119/results/*"
+    },
+    {
+      "Sid": "RunTextract",
+      "Effect": "Allow",
+      "Action": "textract:DetectDocumentText",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadProcessedResults",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::unifor-docflow-ai-413981137119/results/*"
+    },
+    {
+      "Sid": "ListProcessedResults",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::unifor-docflow-ai-413981137119",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "results/*"
+          ]
+        }
+      }
+    }
+  ]
+}
