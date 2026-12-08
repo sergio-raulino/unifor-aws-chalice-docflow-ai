@@ -1,0 +1,20 @@
+{
+  "run_id": "demo_20261207T225610Z_dac021",
+  "region": "us-east-2",
+  "bucket": "unifor-docflow-ai-413981137119",
+  "documents_submitted": 12,
+  "documents_with_result": 12,
+  "documents_matching_gabarito": 11,
+  "documents_failed_or_missing": 1,
+  "expected_valid": 7,
+  "expected_inconsistent": 3,
+  "expected_missing": 2,
+  "upload_parallelism": 4,
+  "total_batch_elapsed_seconds": 13.575,
+  "upload_phase_elapsed_seconds": 4.002,
+  "throughput_results_per_minute": 53.038,
+  "median_observed_latency_from_upload_seconds": 7.998,
+  "p95_observed_latency_from_upload_seconds": 9.277,
+  "max_observed_latency_from_upload_seconds": 9.573,
+  "measurement_note": "Latencias do cliente: conclusao do upload ate primeira observacao do JSON; incluem atraso de polling. Tempo de lote inclui uploads. Nao sao tempo de execucao interno da Lambda nem medida de trabalho humano."
+}

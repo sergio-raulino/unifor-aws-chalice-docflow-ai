@@ -1,0 +1,259 @@
+{
+  "source": "uploads/demo_20261207T225610Z_dac021_solicitacao_lote_005.pdf",
+  "lines": [
+    {
+      "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI",
+      "confidence": 95.16960144042969,
+      "page": 1
+    },
+    {
+      "text": "SOLICITACAO DE AQUISICAO N. 005/2026",
+      "confidence": 99.51530456542969,
+      "page": 1
+    },
+    {
+      "text": "Unidade solicitante: Coordenadoria de Tecnologia",
+      "confidence": 99.58837127685547,
+      "page": 1
+    },
+    {
+      "text": "Data: 23/11/2026",
+      "confidence": 99.86617279052734,
+      "page": 1
+    },
+    {
+      "text": "Objeto: Cadeiras ergonomicas",
+      "confidence": 99.39911651611328,
+      "page": 1
+    },
+    {
+      "text": "Quantidade: 10 unidades",
+      "confidence": 99.64936828613281,
+      "page": 1
+    },
+    {
+      "text": "Valor unitario: R$ 980,00",
+      "confidence": 92.76679229736328,
+      "page": 1
+    },
+    {
+      "text": "Valor total: R$ 9.800,00",
+      "confidence": 90.23118591308594,
+      "page": 1
+    },
+    {
+      "text": "Prazo de entrega: 45 dias",
+      "confidence": 99.75382995605469,
+      "page": 1
+    },
+    {
+      "text": "Justificativa:",
+      "confidence": 98.88472747802734,
+      "page": 1
+    },
+    {
+      "text": "Renovacao e atualizacao de equipamentos utilizados pela equipe.",
+      "confidence": 98.30001068115234,
+      "page": 1
+    },
+    {
+      "text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+      "confidence": 98.13261413574219,
+      "page": 1
+    }
+  ],
+  "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 005/2026\nUnidade solicitante: Coordenadoria de Tecnologia\nData: 23/11/2026\nObjeto: Cadeiras ergonomicas\nQuantidade: 10 unidades\nValor unitario: R$ 980,00\nValor total: R$ 9.800,00\nPrazo de entrega: 45 dias\nJustificativa:\nRenovacao e atualizacao de equipamentos utilizados pela equipe.\nDOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+  "comprehend": {
+    "language": "pt",
+    "entities": [
+      {
+        "Score": 0.796412467956543,
+        "Type": "OTHER",
+        "Text": "005/2026",
+        "BeginOffset": 67,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.9908281564712524,
+        "Type": "DATE",
+        "Text": "23/11/2026",
+        "BeginOffset": 131,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.9954410791397095,
+        "Type": "QUANTITY",
+        "Text": "10 unidades",
+        "BeginOffset": 183,
+        "EndOffset": 194
+      },
+      {
+        "Score": 0.9935755133628845,
+        "Type": "QUANTITY",
+        "Text": "R$ 980,00",
+        "BeginOffset": 211,
+        "EndOffset": 220
+      },
+      {
+        "Score": 0.9926088452339172,
+        "Type": "QUANTITY",
+        "Text": "R$ 9.800,00",
+        "BeginOffset": 234,
+        "EndOffset": 245
+      },
+      {
+        "Score": 0.9959170818328857,
+        "Type": "QUANTITY",
+        "Text": "45 dias",
+        "BeginOffset": 264,
+        "EndOffset": 271
+      }
+    ],
+    "key_phrases": [
+      {
+        "Score": 0.8851385712623596,
+        "Text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 005/2026",
+        "BeginOffset": 0,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.877017617225647,
+        "Text": "Unidade solicitante",
+        "BeginOffset": 76,
+        "EndOffset": 95
+      },
+      {
+        "Score": 0.9557603597640991,
+        "Text": "Coordenadoria de Tecnologia\nData: 23/11/2026",
+        "BeginOffset": 97,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.8047758340835571,
+        "Text": "Objeto",
+        "BeginOffset": 142,
+        "EndOffset": 148
+      },
+      {
+        "Score": 0.9028992652893066,
+        "Text": "Cadeiras ergonomicas",
+        "BeginOffset": 150,
+        "EndOffset": 170
+      },
+      {
+        "Score": 0.8151997923851013,
+        "Text": "Quantidade",
+        "BeginOffset": 171,
+        "EndOffset": 181
+      },
+      {
+        "Score": 0.9570274949073792,
+        "Text": "10 unidades",
+        "BeginOffset": 183,
+        "EndOffset": 194
+      },
+      {
+        "Score": 0.9357332587242126,
+        "Text": "Valor unitario",
+        "BeginOffset": 195,
+        "EndOffset": 209
+      },
+      {
+        "Score": 0.944529116153717,
+        "Text": "R$ 980,00",
+        "BeginOffset": 211,
+        "EndOffset": 220
+      },
+      {
+        "Score": 0.7652934193611145,
+        "Text": "Valor",
+        "BeginOffset": 221,
+        "EndOffset": 226
+      },
+      {
+        "Score": 0.5844767093658447,
+        "Text": "total",
+        "BeginOffset": 227,
+        "EndOffset": 232
+      },
+      {
+        "Score": 0.8066180944442749,
+        "Text": "R$ 9.800,00",
+        "BeginOffset": 234,
+        "EndOffset": 245
+      },
+      {
+        "Score": 0.8373568058013916,
+        "Text": "Prazo de entrega",
+        "BeginOffset": 246,
+        "EndOffset": 262
+      },
+      {
+        "Score": 0.7526217103004456,
+        "Text": "45 dias",
+        "BeginOffset": 264,
+        "EndOffset": 271
+      },
+      {
+        "Score": 0.7110783457756042,
+        "Text": "Justificativa",
+        "BeginOffset": 272,
+        "EndOffset": 285
+      },
+      {
+        "Score": 0.9090275168418884,
+        "Text": "Renovacao e atualizacao de equipamentos",
+        "BeginOffset": 287,
+        "EndOffset": 326
+      },
+      {
+        "Score": 0.9948263764381409,
+        "Text": "equipe",
+        "BeginOffset": 343,
+        "EndOffset": 349
+      },
+      {
+        "Score": 0.9233846664428711,
+        "Text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA",
+        "BeginOffset": 351,
+        "EndOffset": 394
+      },
+      {
+        "Score": 0.5631312131881714,
+        "Text": "NAO",
+        "BeginOffset": 396,
+        "EndOffset": 399
+      },
+      {
+        "Score": 0.984648585319519,
+        "Text": "VALIDADE ADMINISTRATIVA",
+        "BeginOffset": 404,
+        "EndOffset": 427
+      }
+    ]
+  },
+  "analise_estruturada": {
+    "documento": {
+      "tipo_documento": "SOLICITACAO_AQUISICAO",
+      "numero": "005/2026",
+      "data": "23/11/2026",
+      "unidade_solicitante": "Coordenadoria de Tecnologia",
+      "objeto": "Cadeiras ergonomicas",
+      "quantidade": 10,
+      "valor_unitario": "980.00",
+      "valor_total": "9800.00",
+      "prazo_entrega_dias": 45
+    },
+    "validacao": {
+      "campos_ausentes": [],
+      "valor_total_calculado": "9800.00",
+      "valor_total_consistente": true,
+      "status": "valid"
+    }
+  },
+  "processing_status": "completed",
+  "ai_services": [
+    "Amazon Textract",
+    "Amazon Comprehend"
+  ]
+}

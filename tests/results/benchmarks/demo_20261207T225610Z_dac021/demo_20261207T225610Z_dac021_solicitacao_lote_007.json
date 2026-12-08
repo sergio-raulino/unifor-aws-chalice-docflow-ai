@@ -1,0 +1,266 @@
+{
+  "source": "uploads/demo_20261207T225610Z_dac021_solicitacao_lote_007.pdf",
+  "lines": [
+    {
+      "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI",
+      "confidence": 94.48873138427734,
+      "page": 1
+    },
+    {
+      "text": "SOLICITACAO DE AQUISICAO N. 007/2026",
+      "confidence": 99.49967956542969,
+      "page": 1
+    },
+    {
+      "text": "Unidade solicitante: Coordenadoria de Tecnologia",
+      "confidence": 99.58641815185547,
+      "page": 1
+    },
+    {
+      "text": "Data: 23/11/2026",
+      "confidence": 99.92595672607422,
+      "page": 1
+    },
+    {
+      "text": "Objeto: Licencas de software",
+      "confidence": 99.01914978027344,
+      "page": 1
+    },
+    {
+      "text": "Quantidade: 6 unidades",
+      "confidence": 99.60838317871094,
+      "page": 1
+    },
+    {
+      "text": "Valor unitario: R$ 750,00",
+      "confidence": 93.78448486328125,
+      "page": 1
+    },
+    {
+      "text": "Valor total: R$ 4.500,00",
+      "confidence": 95.36856842041016,
+      "page": 1
+    },
+    {
+      "text": "Prazo de entrega: 30 dias",
+      "confidence": 99.66789245605469,
+      "page": 1
+    },
+    {
+      "text": "Justificativa:",
+      "confidence": 98.87496185302734,
+      "page": 1
+    },
+    {
+      "text": "Renovacao e atualizacao de equipamentos utilizados pela equipe.",
+      "confidence": 97.94635009765625,
+      "page": 1
+    },
+    {
+      "text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+      "confidence": 98.1404800415039,
+      "page": 1
+    }
+  ],
+  "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 007/2026\nUnidade solicitante: Coordenadoria de Tecnologia\nData: 23/11/2026\nObjeto: Licencas de software\nQuantidade: 6 unidades\nValor unitario: R$ 750,00\nValor total: R$ 4.500,00\nPrazo de entrega: 30 dias\nJustificativa:\nRenovacao e atualizacao de equipamentos utilizados pela equipe.\nDOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+  "comprehend": {
+    "language": "pt",
+    "entities": [
+      {
+        "Score": 0.5024709701538086,
+        "Type": "OTHER",
+        "Text": "N.",
+        "BeginOffset": 64,
+        "EndOffset": 66
+      },
+      {
+        "Score": 0.8235923051834106,
+        "Type": "OTHER",
+        "Text": "007/2026",
+        "BeginOffset": 67,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.991531252861023,
+        "Type": "DATE",
+        "Text": "23/11/2026",
+        "BeginOffset": 131,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.9951732158660889,
+        "Type": "QUANTITY",
+        "Text": "6 unidades",
+        "BeginOffset": 183,
+        "EndOffset": 193
+      },
+      {
+        "Score": 0.9935767650604248,
+        "Type": "QUANTITY",
+        "Text": "R$ 750,00",
+        "BeginOffset": 210,
+        "EndOffset": 219
+      },
+      {
+        "Score": 0.9939225316047668,
+        "Type": "QUANTITY",
+        "Text": "R$ 4.500,00",
+        "BeginOffset": 233,
+        "EndOffset": 244
+      },
+      {
+        "Score": 0.9915260076522827,
+        "Type": "QUANTITY",
+        "Text": "30 dias",
+        "BeginOffset": 263,
+        "EndOffset": 270
+      }
+    ],
+    "key_phrases": [
+      {
+        "Score": 0.8607934713363647,
+        "Text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 007/2026",
+        "BeginOffset": 0,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.8872974514961243,
+        "Text": "Unidade solicitante",
+        "BeginOffset": 76,
+        "EndOffset": 95
+      },
+      {
+        "Score": 0.9525436758995056,
+        "Text": "Coordenadoria de Tecnologia\nData: 23/11/2026",
+        "BeginOffset": 97,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.7868872880935669,
+        "Text": "Objeto",
+        "BeginOffset": 142,
+        "EndOffset": 148
+      },
+      {
+        "Score": 0.9799017906188965,
+        "Text": "Licencas de software",
+        "BeginOffset": 150,
+        "EndOffset": 170
+      },
+      {
+        "Score": 0.7219906449317932,
+        "Text": "Quantidade",
+        "BeginOffset": 171,
+        "EndOffset": 181
+      },
+      {
+        "Score": 0.9641768932342529,
+        "Text": "6 unidades",
+        "BeginOffset": 183,
+        "EndOffset": 193
+      },
+      {
+        "Score": 0.932280957698822,
+        "Text": "Valor unitario",
+        "BeginOffset": 194,
+        "EndOffset": 208
+      },
+      {
+        "Score": 0.9496841430664062,
+        "Text": "R$ 750,00",
+        "BeginOffset": 210,
+        "EndOffset": 219
+      },
+      {
+        "Score": 0.7358749508857727,
+        "Text": "Valor",
+        "BeginOffset": 220,
+        "EndOffset": 225
+      },
+      {
+        "Score": 0.5404027104377747,
+        "Text": "total",
+        "BeginOffset": 226,
+        "EndOffset": 231
+      },
+      {
+        "Score": 0.8633657097816467,
+        "Text": "R$ 4.500,00",
+        "BeginOffset": 233,
+        "EndOffset": 244
+      },
+      {
+        "Score": 0.8071423172950745,
+        "Text": "Prazo de entrega",
+        "BeginOffset": 245,
+        "EndOffset": 261
+      },
+      {
+        "Score": 0.8207033276557922,
+        "Text": "30 dias",
+        "BeginOffset": 263,
+        "EndOffset": 270
+      },
+      {
+        "Score": 0.7110385298728943,
+        "Text": "Justificativa",
+        "BeginOffset": 271,
+        "EndOffset": 284
+      },
+      {
+        "Score": 0.8488719463348389,
+        "Text": "Renovacao e atualizacao de equipamentos",
+        "BeginOffset": 286,
+        "EndOffset": 325
+      },
+      {
+        "Score": 0.9955123066902161,
+        "Text": "equipe",
+        "BeginOffset": 342,
+        "EndOffset": 348
+      },
+      {
+        "Score": 0.9255928993225098,
+        "Text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA",
+        "BeginOffset": 350,
+        "EndOffset": 393
+      },
+      {
+        "Score": 0.5934802293777466,
+        "Text": "NAO",
+        "BeginOffset": 395,
+        "EndOffset": 398
+      },
+      {
+        "Score": 0.9879984855651855,
+        "Text": "VALIDADE ADMINISTRATIVA",
+        "BeginOffset": 403,
+        "EndOffset": 426
+      }
+    ]
+  },
+  "analise_estruturada": {
+    "documento": {
+      "tipo_documento": "SOLICITACAO_AQUISICAO",
+      "numero": "007/2026",
+      "data": "23/11/2026",
+      "unidade_solicitante": "Coordenadoria de Tecnologia",
+      "objeto": "Licencas de software",
+      "quantidade": 6,
+      "valor_unitario": "750.00",
+      "valor_total": "4500.00",
+      "prazo_entrega_dias": 30
+    },
+    "validacao": {
+      "campos_ausentes": [],
+      "valor_total_calculado": "4500.00",
+      "valor_total_consistente": true,
+      "status": "valid"
+    }
+  },
+  "processing_status": "completed",
+  "ai_services": [
+    "Amazon Textract",
+    "Amazon Comprehend"
+  ]
+}

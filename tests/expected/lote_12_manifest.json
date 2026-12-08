@@ -1,0 +1,165 @@
+{
+  "description": "Gabarito dos 12 PDFs sinteticos. Sao esperados resultados do validador; a extracao OCR precisa ser verificada na AWS.",
+  "documents": [
+    {
+      "document_id": "solicitacao_lote_001",
+      "file": "tests/samples/lote_12/solicitacao_lote_001.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 5,
+      "expected_unit_price": "4500.00",
+      "expected_total_price": "22500.00",
+      "calculated_total": "22500.00",
+      "description": "Notebooks para equipe administrativa"
+    },
+    {
+      "document_id": "solicitacao_lote_002",
+      "file": "tests/samples/lote_12/solicitacao_lote_002.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 8,
+      "expected_unit_price": "1250.00",
+      "expected_total_price": "10000.00",
+      "calculated_total": "10000.00",
+      "description": "Monitores para postos de trabalho"
+    },
+    {
+      "document_id": "solicitacao_lote_003",
+      "file": "tests/samples/lote_12/solicitacao_lote_003.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 12,
+      "expected_unit_price": "150.00",
+      "expected_total_price": "1800.00",
+      "calculated_total": "1800.00",
+      "description": "Teclados para unidades administrativas"
+    },
+    {
+      "document_id": "solicitacao_lote_004",
+      "file": "tests/samples/lote_12/solicitacao_lote_004.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 3,
+      "expected_unit_price": "2300.00",
+      "expected_total_price": "6900.00",
+      "calculated_total": "6900.00",
+      "description": "Impressoras para atendimento"
+    },
+    {
+      "document_id": "solicitacao_lote_005",
+      "file": "tests/samples/lote_12/solicitacao_lote_005.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 10,
+      "expected_unit_price": "980.00",
+      "expected_total_price": "9800.00",
+      "calculated_total": "9800.00",
+      "description": "Cadeiras ergonomicas"
+    },
+    {
+      "document_id": "solicitacao_lote_006",
+      "file": "tests/samples/lote_12/solicitacao_lote_006.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 15,
+      "expected_unit_price": "220.00",
+      "expected_total_price": "3300.00",
+      "calculated_total": "3300.00",
+      "description": "Webcams para videoconferencia"
+    },
+    {
+      "document_id": "solicitacao_lote_007",
+      "file": "tests/samples/lote_12/solicitacao_lote_007.pdf",
+      "scenario": "valid",
+      "expected_status": "valid",
+      "expected_consistent": true,
+      "expected_missing_fields": [],
+      "expected_quantity": 6,
+      "expected_unit_price": "750.00",
+      "expected_total_price": "4500.00",
+      "calculated_total": "4500.00",
+      "description": "Licencas de software"
+    },
+    {
+      "document_id": "solicitacao_lote_008",
+      "file": "tests/samples/lote_12/solicitacao_lote_008.pdf",
+      "scenario": "inconsistent",
+      "expected_status": "review_required",
+      "expected_consistent": false,
+      "expected_missing_fields": [],
+      "expected_quantity": 4,
+      "expected_unit_price": "1800.00",
+      "expected_total_price": "8000.00",
+      "calculated_total": "7200.00",
+      "description": "Tablets para fiscalizacao"
+    },
+    {
+      "document_id": "solicitacao_lote_009",
+      "file": "tests/samples/lote_12/solicitacao_lote_009.pdf",
+      "scenario": "inconsistent",
+      "expected_status": "review_required",
+      "expected_consistent": false,
+      "expected_missing_fields": [],
+      "expected_quantity": 7,
+      "expected_unit_price": "3100.00",
+      "expected_total_price": "21000.00",
+      "calculated_total": "21700.00",
+      "description": "Projetores para treinamento"
+    },
+    {
+      "document_id": "solicitacao_lote_010",
+      "file": "tests/samples/lote_12/solicitacao_lote_010.pdf",
+      "scenario": "inconsistent",
+      "expected_status": "review_required",
+      "expected_consistent": false,
+      "expected_missing_fields": [],
+      "expected_quantity": 9,
+      "expected_unit_price": "420.00",
+      "expected_total_price": "3800.00",
+      "calculated_total": "3780.00",
+      "description": "Roteadores corporativos"
+    },
+    {
+      "document_id": "solicitacao_lote_011",
+      "file": "tests/samples/lote_12/solicitacao_lote_011.pdf",
+      "scenario": "missing",
+      "expected_status": "review_required",
+      "expected_consistent": null,
+      "expected_missing_fields": [
+        "quantidade"
+      ],
+      "expected_quantity": null,
+      "expected_unit_price": "3200.00",
+      "expected_total_price": "16000.00",
+      "calculated_total": null,
+      "description": "Notebooks para laboratorio"
+    },
+    {
+      "document_id": "solicitacao_lote_012",
+      "file": "tests/samples/lote_12/solicitacao_lote_012.pdf",
+      "scenario": "missing",
+      "expected_status": "review_required",
+      "expected_consistent": null,
+      "expected_missing_fields": [
+        "prazo_entrega_dias"
+      ],
+      "expected_quantity": 2,
+      "expected_unit_price": "2100.00",
+      "expected_total_price": "4200.00",
+      "calculated_total": "4200.00",
+      "description": "Scanners de documentos"
+    }
+  ]
+}

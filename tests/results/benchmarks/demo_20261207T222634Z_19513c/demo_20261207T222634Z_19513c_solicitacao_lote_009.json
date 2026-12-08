@@ -1,0 +1,253 @@
+{
+  "source": "uploads/demo_20261207T222634Z_19513c_solicitacao_lote_009.pdf",
+  "lines": [
+    {
+      "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI",
+      "confidence": 95.029296875,
+      "page": 1
+    },
+    {
+      "text": "SOLICITACAO DE AQUISICAO N. 009/2026",
+      "confidence": 99.4834213256836,
+      "page": 1
+    },
+    {
+      "text": "Unidade solicitante: Coordenadoria de Tecnologia",
+      "confidence": 99.59407043457031,
+      "page": 1
+    },
+    {
+      "text": "Data: 23/11/2026",
+      "confidence": 99.90603637695312,
+      "page": 1
+    },
+    {
+      "text": "Objeto: Projetores para treinamento",
+      "confidence": 99.51720428466797,
+      "page": 1
+    },
+    {
+      "text": "Quantidade: 7 unidades",
+      "confidence": 98.40042877197266,
+      "page": 1
+    },
+    {
+      "text": "Valor unitario: R$ 3.100,00",
+      "confidence": 95.23543548583984,
+      "page": 1
+    },
+    {
+      "text": "Valor total: R$ 21.000,00",
+      "confidence": 94.4464111328125,
+      "page": 1
+    },
+    {
+      "text": "Prazo de entrega: 30 dias",
+      "confidence": 99.66497802734375,
+      "page": 1
+    },
+    {
+      "text": "Justificativa:",
+      "confidence": 98.40641021728516,
+      "page": 1
+    },
+    {
+      "text": "Renovacao e atualizacao de equipamentos utilizados pela equipe.",
+      "confidence": 98.1301040649414,
+      "page": 1
+    },
+    {
+      "text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+      "confidence": 98.34593200683594,
+      "page": 1
+    }
+  ],
+  "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 009/2026\nUnidade solicitante: Coordenadoria de Tecnologia\nData: 23/11/2026\nObjeto: Projetores para treinamento\nQuantidade: 7 unidades\nValor unitario: R$ 3.100,00\nValor total: R$ 21.000,00\nPrazo de entrega: 30 dias\nJustificativa:\nRenovacao e atualizacao de equipamentos utilizados pela equipe.\nDOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+  "comprehend": {
+    "language": "pt",
+    "entities": [
+      {
+        "Score": 0.8177838921546936,
+        "Type": "OTHER",
+        "Text": "009/2026",
+        "BeginOffset": 67,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.9914289116859436,
+        "Type": "DATE",
+        "Text": "23/11/2026",
+        "BeginOffset": 131,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.9959207773208618,
+        "Type": "QUANTITY",
+        "Text": "7 unidades",
+        "BeginOffset": 190,
+        "EndOffset": 200
+      },
+      {
+        "Score": 0.9952070116996765,
+        "Type": "QUANTITY",
+        "Text": "R$ 3.100,00",
+        "BeginOffset": 217,
+        "EndOffset": 228
+      },
+      {
+        "Score": 0.99659663438797,
+        "Type": "QUANTITY",
+        "Text": "R$ 21.000,00",
+        "BeginOffset": 242,
+        "EndOffset": 254
+      },
+      {
+        "Score": 0.9922679662704468,
+        "Type": "QUANTITY",
+        "Text": "30 dias",
+        "BeginOffset": 273,
+        "EndOffset": 280
+      }
+    ],
+    "key_phrases": [
+      {
+        "Score": 0.873370885848999,
+        "Text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 009/2026",
+        "BeginOffset": 0,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.8944655656814575,
+        "Text": "Unidade solicitante",
+        "BeginOffset": 76,
+        "EndOffset": 95
+      },
+      {
+        "Score": 0.9461659789085388,
+        "Text": "Coordenadoria de Tecnologia\nData: 23/11/2026",
+        "BeginOffset": 97,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.7854766845703125,
+        "Text": "Objeto",
+        "BeginOffset": 142,
+        "EndOffset": 148
+      },
+      {
+        "Score": 0.9696399569511414,
+        "Text": "Projetores para treinamento",
+        "BeginOffset": 150,
+        "EndOffset": 177
+      },
+      {
+        "Score": 0.8879415988922119,
+        "Text": "Quantidade",
+        "BeginOffset": 178,
+        "EndOffset": 188
+      },
+      {
+        "Score": 0.9601708054542542,
+        "Text": "7 unidades",
+        "BeginOffset": 190,
+        "EndOffset": 200
+      },
+      {
+        "Score": 0.9407195448875427,
+        "Text": "Valor unitario",
+        "BeginOffset": 201,
+        "EndOffset": 215
+      },
+      {
+        "Score": 0.898889422416687,
+        "Text": "R$ 3.100,00",
+        "BeginOffset": 217,
+        "EndOffset": 228
+      },
+      {
+        "Score": 0.83849036693573,
+        "Text": "Valor",
+        "BeginOffset": 229,
+        "EndOffset": 234
+      },
+      {
+        "Score": 0.5344300866127014,
+        "Text": "total",
+        "BeginOffset": 235,
+        "EndOffset": 240
+      },
+      {
+        "Score": 0.8497599959373474,
+        "Text": "R$ 21.000,00",
+        "BeginOffset": 242,
+        "EndOffset": 254
+      },
+      {
+        "Score": 0.902869701385498,
+        "Text": "Prazo de entrega",
+        "BeginOffset": 255,
+        "EndOffset": 271
+      },
+      {
+        "Score": 0.781832754611969,
+        "Text": "30 dias",
+        "BeginOffset": 273,
+        "EndOffset": 280
+      },
+      {
+        "Score": 0.664966344833374,
+        "Text": "Justificativa",
+        "BeginOffset": 281,
+        "EndOffset": 294
+      },
+      {
+        "Score": 0.8943546414375305,
+        "Text": "Renovacao e atualizacao de equipamentos",
+        "BeginOffset": 296,
+        "EndOffset": 335
+      },
+      {
+        "Score": 0.9944646954536438,
+        "Text": "equipe",
+        "BeginOffset": 352,
+        "EndOffset": 358
+      },
+      {
+        "Score": 0.8950339555740356,
+        "Text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA",
+        "BeginOffset": 360,
+        "EndOffset": 403
+      },
+      {
+        "Score": 0.9940688610076904,
+        "Text": "VALIDADE ADMINISTRATIVA",
+        "BeginOffset": 413,
+        "EndOffset": 436
+      }
+    ]
+  },
+  "analise_estruturada": {
+    "documento": {
+      "tipo_documento": "SOLICITACAO_AQUISICAO",
+      "numero": "009/2026",
+      "data": "23/11/2026",
+      "unidade_solicitante": "Coordenadoria de Tecnologia",
+      "objeto": "Projetores para treinamento",
+      "quantidade": 7,
+      "valor_unitario": "3100.00",
+      "valor_total": "21000.00",
+      "prazo_entrega_dias": 30
+    },
+    "validacao": {
+      "campos_ausentes": [],
+      "valor_total_calculado": "21700.00",
+      "valor_total_consistente": false,
+      "status": "review_required"
+    }
+  },
+  "processing_status": "completed",
+  "ai_services": [
+    "Amazon Textract",
+    "Amazon Comprehend"
+  ]
+}

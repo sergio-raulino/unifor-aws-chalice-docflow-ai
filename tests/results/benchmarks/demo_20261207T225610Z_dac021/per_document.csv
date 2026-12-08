@@ -1,0 +1,13 @@
+document_id,scenario,expected_status,actual_status,expected_consistent,actual_consistent,expected_missing_fields,actual_missing_fields,uploaded_seconds,latency_since_upload_seconds,elapsed_since_batch_start_seconds,result_observed,passed,error
+demo_20261207T225610Z_dac021_solicitacao_lote_001,valid,valid,valid,True,True,,,3.133,7.389,10.523,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_002,valid,valid,valid,True,True,,,3.139,7.776,10.917,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_003,valid,valid,valid,True,True,,,3.115,7.213,10.332,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_004,valid,valid,valid,True,True,,,3.138,7.975,11.118,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_005,valid,valid,valid,True,True,,,0.381,7.833,11.333,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_006,valid,valid,valid,True,True,,,0.385,8.021,11.541,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_007,valid,valid,valid,True,True,,,0.398,8.962,12.501,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_008,inconsistent,review_required,review_required,False,False,,,0.384,8.403,11.929,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_009,inconsistent,review_required,review_required,False,False,,,0.501,9.035,13.036,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_010,inconsistent,review_required,review_required,False,False,,,0.482,4.469,8.471,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_011,missing,review_required,review_required,,,quantidade,quantidade,0.475,9.573,13.574,True,True,
+demo_20261207T225610Z_dac021_solicitacao_lote_012,missing,review_required,review_required,,True,prazo_entrega_dias,prazo_entrega_dias,0.461,8.764,12.764,True,False,

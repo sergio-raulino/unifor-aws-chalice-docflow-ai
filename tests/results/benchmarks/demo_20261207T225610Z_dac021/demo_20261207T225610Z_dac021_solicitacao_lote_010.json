@@ -1,0 +1,253 @@
+{
+  "source": "uploads/demo_20261207T225610Z_dac021_solicitacao_lote_010.pdf",
+  "lines": [
+    {
+      "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI",
+      "confidence": 94.88813018798828,
+      "page": 1
+    },
+    {
+      "text": "SOLICITACAO DE AQUISICAO N. 010/2026",
+      "confidence": 99.46600341796875,
+      "page": 1
+    },
+    {
+      "text": "Unidade solicitante: Coordenadoria de Tecnologia",
+      "confidence": 99.57665252685547,
+      "page": 1
+    },
+    {
+      "text": "Data: 23/11/2026",
+      "confidence": 99.92107391357422,
+      "page": 1
+    },
+    {
+      "text": "Objeto: Roteadores corporativos",
+      "confidence": 99.69142150878906,
+      "page": 1
+    },
+    {
+      "text": "Quantidade: 9 unidades",
+      "confidence": 99.77246856689453,
+      "page": 1
+    },
+    {
+      "text": "Valor unitario: R$ 420,00",
+      "confidence": 97.30862426757812,
+      "page": 1
+    },
+    {
+      "text": "Valor total: R$ 3.800,00",
+      "confidence": 92.6800308227539,
+      "page": 1
+    },
+    {
+      "text": "Prazo de entrega: 20 dias",
+      "confidence": 99.65648651123047,
+      "page": 1
+    },
+    {
+      "text": "Justificativa:",
+      "confidence": 98.88472747802734,
+      "page": 1
+    },
+    {
+      "text": "Renovacao e atualizacao de equipamentos utilizados pela equipe.",
+      "confidence": 98.28658294677734,
+      "page": 1
+    },
+    {
+      "text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+      "confidence": 98.24026489257812,
+      "page": 1
+    }
+  ],
+  "text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 010/2026\nUnidade solicitante: Coordenadoria de Tecnologia\nData: 23/11/2026\nObjeto: Roteadores corporativos\nQuantidade: 9 unidades\nValor unitario: R$ 420,00\nValor total: R$ 3.800,00\nPrazo de entrega: 20 dias\nJustificativa:\nRenovacao e atualizacao de equipamentos utilizados pela equipe.\nDOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA. NAO TEM VALIDADE ADMINISTRATIVA.",
+  "comprehend": {
+    "language": "pt",
+    "entities": [
+      {
+        "Score": 0.8659040927886963,
+        "Type": "OTHER",
+        "Text": "010/2026",
+        "BeginOffset": 67,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.9920681715011597,
+        "Type": "DATE",
+        "Text": "23/11/2026",
+        "BeginOffset": 131,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.9933121204376221,
+        "Type": "QUANTITY",
+        "Text": "9 unidades",
+        "BeginOffset": 186,
+        "EndOffset": 196
+      },
+      {
+        "Score": 0.9947495460510254,
+        "Type": "QUANTITY",
+        "Text": "R$ 420,00",
+        "BeginOffset": 213,
+        "EndOffset": 222
+      },
+      {
+        "Score": 0.9958752393722534,
+        "Type": "QUANTITY",
+        "Text": "R$ 3.800,00",
+        "BeginOffset": 236,
+        "EndOffset": 247
+      },
+      {
+        "Score": 0.9908971786499023,
+        "Type": "QUANTITY",
+        "Text": "20 dias",
+        "BeginOffset": 266,
+        "EndOffset": 273
+      }
+    ],
+    "key_phrases": [
+      {
+        "Score": 0.8634162545204163,
+        "Text": "DOCUMENTO SINTETICO - TESTE DOCFLOW AI\nSOLICITACAO DE AQUISICAO N. 010/2026",
+        "BeginOffset": 0,
+        "EndOffset": 75
+      },
+      {
+        "Score": 0.8772738575935364,
+        "Text": "Unidade solicitante",
+        "BeginOffset": 76,
+        "EndOffset": 95
+      },
+      {
+        "Score": 0.948805570602417,
+        "Text": "Coordenadoria de Tecnologia\nData: 23/11/2026",
+        "BeginOffset": 97,
+        "EndOffset": 141
+      },
+      {
+        "Score": 0.851690411567688,
+        "Text": "Objeto",
+        "BeginOffset": 142,
+        "EndOffset": 148
+      },
+      {
+        "Score": 0.9460899829864502,
+        "Text": "Roteadores corporativos",
+        "BeginOffset": 150,
+        "EndOffset": 173
+      },
+      {
+        "Score": 0.9259790182113647,
+        "Text": "Quantidade",
+        "BeginOffset": 174,
+        "EndOffset": 184
+      },
+      {
+        "Score": 0.9565334320068359,
+        "Text": "9 unidades",
+        "BeginOffset": 186,
+        "EndOffset": 196
+      },
+      {
+        "Score": 0.9284585118293762,
+        "Text": "Valor unitario",
+        "BeginOffset": 197,
+        "EndOffset": 211
+      },
+      {
+        "Score": 0.9672179818153381,
+        "Text": "R$ 420,00",
+        "BeginOffset": 213,
+        "EndOffset": 222
+      },
+      {
+        "Score": 0.824608325958252,
+        "Text": "Valor",
+        "BeginOffset": 223,
+        "EndOffset": 228
+      },
+      {
+        "Score": 0.6311414241790771,
+        "Text": "total",
+        "BeginOffset": 229,
+        "EndOffset": 234
+      },
+      {
+        "Score": 0.8931208848953247,
+        "Text": "R$ 3.800,00",
+        "BeginOffset": 236,
+        "EndOffset": 247
+      },
+      {
+        "Score": 0.808613121509552,
+        "Text": "Prazo de entrega",
+        "BeginOffset": 248,
+        "EndOffset": 264
+      },
+      {
+        "Score": 0.8291285037994385,
+        "Text": "20 dias",
+        "BeginOffset": 266,
+        "EndOffset": 273
+      },
+      {
+        "Score": 0.677859902381897,
+        "Text": "Justificativa",
+        "BeginOffset": 274,
+        "EndOffset": 287
+      },
+      {
+        "Score": 0.8732596635818481,
+        "Text": "Renovacao e atualizacao de equipamentos",
+        "BeginOffset": 289,
+        "EndOffset": 328
+      },
+      {
+        "Score": 0.9937418103218079,
+        "Text": "equipe",
+        "BeginOffset": 345,
+        "EndOffset": 351
+      },
+      {
+        "Score": 0.9215470552444458,
+        "Text": "DOCUMENTO FICTICIO PARA VALIDACAO ACADEMICA",
+        "BeginOffset": 353,
+        "EndOffset": 396
+      },
+      {
+        "Score": 0.9860742688179016,
+        "Text": "VALIDADE ADMINISTRATIVA",
+        "BeginOffset": 406,
+        "EndOffset": 429
+      }
+    ]
+  },
+  "analise_estruturada": {
+    "documento": {
+      "tipo_documento": "SOLICITACAO_AQUISICAO",
+      "numero": "010/2026",
+      "data": "23/11/2026",
+      "unidade_solicitante": "Coordenadoria de Tecnologia",
+      "objeto": "Roteadores corporativos",
+      "quantidade": 9,
+      "valor_unitario": "420.00",
+      "valor_total": "3800.00",
+      "prazo_entrega_dias": 20
+    },
+    "validacao": {
+      "campos_ausentes": [],
+      "valor_total_calculado": "3780.00",
+      "valor_total_consistente": false,
+      "status": "review_required"
+    }
+  },
+  "processing_status": "completed",
+  "ai_services": [
+    "Amazon Textract",
+    "Amazon Comprehend"
+  ]
+}
